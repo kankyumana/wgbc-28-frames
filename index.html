@@ -588,11 +588,7 @@
 
     const churchLogo = new Image();
     // Prefer external logo.png if the user added it, otherwise fallback to high-res embedded base64
-    churchLogo.crossOrigin = "anonymous";
-    churchLogo.src = "logo.png";
-    churchLogo.onerror = () => {
-      churchLogo.src = WGBC_LOGO_B64;
-    };
+    churchLogo.src = WGBC_LOGO_B64;
     churchLogo.onload = () => {
       document.getElementById('header-logo-preview').src = churchLogo.src;
       redraw();
