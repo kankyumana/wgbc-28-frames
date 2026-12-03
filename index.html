@@ -49,7 +49,6 @@
       overflow-x: hidden;
     }
 
-    /* Rich Festive Ambient Backdrop */
     .hero-backdrop {
       position: fixed;
       top: 0;
@@ -71,7 +70,6 @@
       background: linear-gradient(180deg, transparent 62%, var(--ivory) 100%);
     }
 
-    /* Header */
     header {
       position: relative;
       z-index: 2;
@@ -129,7 +127,6 @@
       line-height: 1.5;
     }
 
-    /* Main Card */
     main {
       position: relative;
       z-index: 2;
@@ -160,7 +157,6 @@
       }
     }
 
-    /* Left: Canvas Preview */
     .preview-col {
       display: flex;
       flex-direction: column;
@@ -204,14 +200,12 @@
       font-weight: 500;
     }
 
-    /* Right: Controls */
     .controls-col {
       display: flex;
       flex-direction: column;
       gap: 1.35rem;
     }
 
-    /* Category Switcher */
     .mode-switcher {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -261,22 +255,25 @@
       justify-content: space-between;
     }
 
-    /* Frame Style Picker */
     .style-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.65rem;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
     }
 
     .style-card {
       border: 2px solid var(--line);
       background: #FCFDFC;
       border-radius: var(--radius-md);
-      padding: 0.75rem 0.5rem;
+      padding: 0.8rem 0.6rem;
       text-align: center;
       cursor: pointer;
       transition: all 0.2s ease;
       font-family: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
     }
 
     .style-card:hover {
@@ -291,22 +288,20 @@
     }
 
     .swatch {
-      width: 28px;
-      height: 28px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
-      margin: 0 auto 0.45rem;
       border: 2.5px solid #FFFFFF;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+      flex-shrink: 0;
     }
 
     .style-card span {
-      display: block;
-      font-size: 0.78rem;
+      font-size: 0.86rem;
       font-weight: 700;
       color: var(--ink);
     }
 
-    /* Name Input */
     .field-group {
       display: flex;
       flex-direction: column;
@@ -337,7 +332,6 @@
       box-shadow: 0 0 0 3px rgba(19, 112, 74, 0.14);
     }
 
-    /* Native Label Upload Boxes (100% reliable on mobile & desktop) */
     .upload-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -415,7 +409,6 @@
       border: 0;
     }
 
-    /* Zoom / Reset Panel */
     .adjust-box {
       background: #F5F9F6;
       border: 1px solid var(--line);
@@ -467,7 +460,6 @@
       cursor: pointer;
     }
 
-    /* Action Buttons */
     .actions-row {
       display: grid;
       grid-template-columns: 1fr;
@@ -516,7 +508,6 @@
       background: linear-gradient(135deg, #F9ECC4 0%, #EED282 100%);
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       bottom: 24px;
@@ -581,52 +572,55 @@
       <!-- Right: Controls -->
       <div class="controls-col">
 
-        <!-- Category Tabs -->
+        <!-- Category Tabs: Then & Now FIRST, I Will Be Attending SECOND -->
         <div class="mode-switcher" role="tablist">
-          <button type="button" class="mode-btn active" id="btnAttending">
-            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg>
-            I Will Be Attending
-          </button>
-          <button type="button" class="mode-btn" id="btnThenNow">
+          <button type="button" class="mode-btn active" id="btnThenNow">
             <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="12" y1="3" x2="12" y2="21"/></svg>
             Then &amp; Now
           </button>
+          <button type="button" class="mode-btn" id="btnAttending">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg>
+            I Will Be Attending
+          </button>
         </div>
 
-        <!-- Frame Design Picker -->
+        <!-- Frame Design Picker (2 Simple One-Word Options) -->
         <div>
           <div class="section-label">
-            <span>Choose Frame Style</span>
+            <span>Choose Frame</span>
           </div>
           <div class="style-grid" id="styleGrid"></div>
         </div>
 
-        <!-- Optional Name Field (Attending mode) -->
-        <div class="field-group" id="nameFieldGroup">
+        <!-- Optional Name Field (Shown only in Attending mode) -->
+        <div class="field-group" id="nameFieldGroup" style="display:none;">
           <label for="attendeeName">Your Name (Optional)</label>
           <input type="text" id="attendeeName" placeholder="e.g. Sis. Grace Umana" maxlength="40">
         </div>
 
-        <!-- Photo Uploaders (Native Labels) -->
+        <!-- Photo Uploaders -->
         <div>
           <div class="section-label">
-            <span id="uploadSectionTitle">Upload Your Photo</span>
+            <span id="uploadSectionTitle">Upload Your Two Photos</span>
           </div>
-          <div class="upload-grid" id="uploadGrid">
+          <div class="upload-grid dual" id="uploadGrid">
             <label for="fileInput1" class="upload-tile" id="tile1">
-              <span class="upload-icon" id="icon1"><svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span>
-              <span class="upload-title" id="title1">Select Your Photo</span>
+              <span class="upload-icon" id="icon1">
+                <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </span>
+              <span class="upload-title" id="title1">Old Photo (Then)</span>
               <span class="upload-sub" id="sub1">Tap to choose from gallery</span>
             </label>
-            <label for="fileInput2" class="upload-tile" id="tile2" style="display:none;">
-              <span class="upload-icon"><svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span>
+            <label for="fileInput2" class="upload-tile" id="tile2">
+              <span class="upload-icon">
+                <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              </span>
               <span class="upload-title" id="title2">Recent Photo (Now)</span>
               <span class="upload-sub" id="sub2">Tap to choose from gallery</span>
             </label>
           </div>
         </div>
 
-        <!-- Hidden Accessible File Inputs -->
         <input type="file" id="fileInput1" class="sr-file-input" accept="image/*">
         <input type="file" id="fileInput2" class="sr-file-input" accept="image/*">
 
@@ -637,10 +631,10 @@
             <button type="button" class="reset-link" id="btnReset">Reset position</button>
           </div>
           <div class="slider-row">
-            <label for="zoomSlider1" id="zoomLabel1">Zoom Photo</label>
+            <label for="zoomSlider1" id="zoomLabel1">Zoom "Then"</label>
             <input type="range" id="zoomSlider1" min="0.6" max="2.8" step="0.02" value="1">
           </div>
-          <div class="slider-row" id="zoomRow2" style="display:none;">
+          <div class="slider-row" id="zoomRow2">
             <label for="zoomSlider2">Zoom "Now"</label>
             <input type="range" id="zoomSlider2" min="0.6" max="2.8" step="0.02" value="1">
           </div>
@@ -681,8 +675,9 @@
       const canvas = document.getElementById("frameCanvas");
       const ctx = canvas.getContext("2d");
 
-      let currentCategory = "attending";
-      let currentStyle = "emerald-royal";
+      // Default to Then & Now -> Green (Emerald Arches)
+      let currentCategory = "thennow";
+      let currentStyle = "green";
 
       const photoState = {
         1: { img: null, scale: 1, x: 0, y: 0 },
@@ -690,21 +685,18 @@
       };
 
       const STYLES = {
-        attending: [
-          { id: "emerald-royal", name: "Emerald Royal", swatch: "linear-gradient(135deg, #0B4D30, #D8A93A)" },
-          { id: "ivory-worship", name: "Ivory Worship", swatch: "linear-gradient(135deg, #FAF7F0, #0F6A43)" },
-          { id: "forest-arch", name: "Forest Arch", swatch: "linear-gradient(135deg, #052619, #22A06B)" }
-        ],
         thennow: [
-          { id: "vintage-polaroid", name: "Warm Polaroid", swatch: "linear-gradient(135deg, #FAF6EE, #0F6A43)" },
-          { id: "emerald-arches", name: "Emerald Arches", swatch: "linear-gradient(135deg, #083D26, #D8A93A)" },
-          { id: "champagne-sage", name: "Modern Sage", swatch: "linear-gradient(135deg, #E8F2EC, #B8861B)" }
+          { id: "green", name: "Green", swatch: "linear-gradient(135deg, #083D26, #D8A93A)" },
+          { id: "burgundy", name: "Burgundy", swatch: "linear-gradient(135deg, #2D0C3A, #7B112B)" }
+        ],
+        attending: [
+          { id: "green", name: "Green", swatch: "linear-gradient(135deg, #0B4D30, #D8A93A)" },
+          { id: "burgundy", name: "Burgundy", swatch: "linear-gradient(135deg, #2D0C3A, #7B112B)" }
         ]
       };
 
-      /* UI Wiring */
-      const btnAttending = document.getElementById("btnAttending");
       const btnThenNow = document.getElementById("btnThenNow");
+      const btnAttending = document.getElementById("btnAttending");
       const styleGrid = document.getElementById("styleGrid");
       const nameFieldGroup = document.getElementById("nameFieldGroup");
       const attendeeNameInput = document.getElementById("attendeeName");
@@ -713,8 +705,6 @@
       const tile1 = document.getElementById("tile1");
       const tile2 = document.getElementById("tile2");
       const icon1 = document.getElementById("icon1");
-      const ICON_UPLOAD = '<svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>';
-      const ICON_CLOCK = '<svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>';
       const title1 = document.getElementById("title1");
       const sub1 = document.getElementById("sub1");
       const sub2 = document.getElementById("sub2");
@@ -728,8 +718,11 @@
       const btnDownload = document.getElementById("btnDownload");
       const btnCopy = document.getElementById("btnCopy");
 
-      btnAttending.addEventListener("click", function() { setCategory("attending"); });
+      const ICON_UPLOAD = '<svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>';
+      const ICON_CLOCK = '<svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>';
+
       btnThenNow.addEventListener("click", function() { setCategory("thennow"); });
+      btnAttending.addEventListener("click", function() { setCategory("attending"); });
       attendeeNameInput.addEventListener("input", redraw);
 
       fileInput1.addEventListener("change", function(e) {
@@ -762,8 +755,8 @@
 
       function setCategory(cat) {
         currentCategory = cat;
-        btnAttending.classList.toggle("active", cat === "attending");
         btnThenNow.classList.toggle("active", cat === "thennow");
+        btnAttending.classList.toggle("active", cat === "attending");
 
         const isThenNow = (cat === "thennow");
         nameFieldGroup.style.display = isThenNow ? "none" : "flex";
@@ -824,314 +817,189 @@
         reader.readAsDataURL(file);
       }
 
+      /* ---------------- PALETTES ---------------- */
+      function getPalette(styleId) {
+        if (styleId === "burgundy") {
+          return {
+            bgTop: "#270A35",
+            bgMid: "#470F33",
+            bgBot: "#6C1027",
+            sunburst: "rgba(255, 196, 210, 0.04)",
+            emptyFill: "#2A123E",
+            medallionFill: "#4A102B",
+            gold: "#E4BC62",
+            goldLight: "#F7DF9C",
+            silhouette: "rgba(244, 216, 150, 0.28)",
+            pillBg: "rgba(255, 255, 255, 0.08)",
+            pillBorder: "rgba(228, 188, 98, 0.4)"
+          };
+        }
+        return {
+          bgTop: "#0A4C2F",
+          bgMid: "#073420",
+          bgBot: "#031D11",
+          sunburst: "rgba(244, 220, 148, 0.04)",
+          emptyFill: "#0D3D27",
+          medallionFill: "#073824",
+          gold: "#D8A93A",
+          goldLight: "#F4DC94",
+          silhouette: "rgba(244, 220, 148, 0.25)",
+          pillBg: "rgba(255, 255, 255, 0.08)",
+          pillBorder: "rgba(216, 169, 58, 0.4)"
+        };
+      }
+
       /* ---------------- CANVAS DRAWING ---------------- */
       function redraw() {
         ctx.clearRect(0, 0, 1080, 1350);
-        if (currentCategory === "attending") {
-          drawAttending();
-        } else {
+        if (currentCategory === "thennow") {
           drawThenNow();
-        }
-      }
-
-      function drawAttending() {
-        const W = 1080, H = 1350;
-        const name = attendeeNameInput.value.trim();
-
-        if (currentStyle === "emerald-royal") {
-          const bg = ctx.createLinearGradient(0, 0, 0, H);
-          bg.addColorStop(0, "#0A4C2F");
-          bg.addColorStop(0.55, "#073420");
-          bg.addColorStop(1, "#031D11");
-          ctx.fillStyle = bg;
-          ctx.fillRect(0, 0, W, H);
-
-          drawSunburst(W / 2, 540, 950, "rgba(244, 220, 148, 0.04)");
-          drawGoldFrameCorners(W, H, 38, 62, "#D8A93A");
-          drawChurchHeader(W, 92, true);
-
-          const cx = W / 2, cy = 560, r = 275;
-          ctx.save();
-          ctx.beginPath();
-          ctx.arc(cx, cy, r, 0, Math.PI * 2);
-          ctx.clip();
-          if (photoState[1].img) {
-            drawFittedPhoto(photoState[1], cx, cy, r * 2, r * 2);
-          } else {
-            ctx.fillStyle = "#0E412A";
-            ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
-            drawSilhouette(cx, cy, 1, "rgba(244, 220, 148, 0.25)");
-          }
-          ctx.restore();
-
-          // Double Gold Ring
-          ctx.save();
-          ctx.beginPath();
-          ctx.arc(cx, cy, r, 0, Math.PI * 2);
-          ctx.lineWidth = 14;
-          ctx.strokeStyle = "#D8A93A";
-          ctx.shadowColor = "rgba(0,0,0,0.45)";
-          ctx.shadowBlur = 22;
-          ctx.stroke();
-          ctx.restore();
-
-          ctx.beginPath();
-          ctx.arc(cx, cy, r + 18, 0, Math.PI * 2);
-          ctx.lineWidth = 2;
-          ctx.strokeStyle = "rgba(244, 220, 148, 0.5)";
-          ctx.stroke();
-
-          drawCrown(cx, cy - r - 18, 86, "#E7BE55");
-
-          let nextY = cy + r + 72;
-          if (name) {
-            ctx.font = '800 36px "Montserrat", sans-serif';
-            ctx.fillStyle = "#FFFFFF";
-            ctx.textAlign = "center";
-            ctx.fillText(name.toUpperCase(), cx, nextY);
-            nextY += 68;
-          } else {
-            nextY += 16;
-          }
-
-          ctx.font = '900 72px "Playfair Display", Georgia, serif';
-          ctx.fillStyle = "#F4DC94";
-          ctx.textAlign = "center";
-          ctx.fillText("I WILL BE ATTENDING", cx, nextY);
-
-          ctx.font = '700 24px "Montserrat", sans-serif';
-          ctx.fillStyle = "#FFFFFF";
-          ctx.fillText("28TH ANNIVERSARY CELEBRATION", cx, nextY + 48);
-
-          drawDividerLine(W / 2, nextY + 86, 220, "#D8A93A");
-          drawFooter(W, H, true, "NOV 29 – DEC 3, 2026  •  28 YEARS OF GRACE");
-
-        } else if (currentStyle === "ivory-worship") {
-          ctx.fillStyle = "#FAF6EE";
-          ctx.fillRect(0, 0, W, H);
-
-          // Soft emerald bottom wave / band
-          const band = ctx.createLinearGradient(0, 740, 0, H);
-          band.addColorStop(0, "#106540");
-          band.addColorStop(1, "#052B1B");
-          ctx.fillStyle = band;
-          ctx.fillRect(0, 780, W, H - 780);
-
-          // Subtle gold accent strip
-          ctx.fillStyle = "#D8A93A";
-          ctx.fillRect(0, 774, W, 6);
-
-          drawChurchHeader(W, 92, false);
-
-          const fw = 620, fh = 610;
-          const fx = (W - fw) / 2, fy = 195;
-
-          ctx.save();
-          ctx.shadowColor = "rgba(4, 36, 23, 0.25)";
-          ctx.shadowBlur = 32;
-          ctx.shadowOffsetY = 14;
-          ctx.fillStyle = "#FFFFFF";
-          roundRect(ctx, fx - 14, fy - 14, fw + 28, fh + 28, 28, true, false);
-          ctx.restore();
-
-          ctx.save();
-          roundRect(ctx, fx, fy, fw, fh, 18, false, false);
-          ctx.clip();
-          if (photoState[1].img) {
-            drawFittedPhoto(photoState[1], fx + fw / 2, fy + fh / 2, fw, fh);
-          } else {
-            ctx.fillStyle = "#EBF3EE";
-            ctx.fillRect(fx, fy, fw, fh);
-            drawSilhouette(fx + fw / 2, fy + fh / 2, 1.05, "rgba(15, 106, 67, 0.22)");
-          }
-          ctx.restore();
-
-          ctx.strokeStyle = "#D8A93A";
-          ctx.lineWidth = 4;
-          roundRect(ctx, fx, fy, fw, fh, 18, false, true);
-
-          let textY = fy + fh + 74;
-          if (name) {
-            ctx.font = '800 34px "Montserrat", sans-serif';
-            ctx.fillStyle = "#F4DC94";
-            ctx.textAlign = "center";
-            ctx.fillText(name.toUpperCase(), W / 2, textY);
-            textY += 62;
-          } else {
-            textY += 16;
-          }
-
-          ctx.font = '900 72px "Playfair Display", Georgia, serif';
-          ctx.fillStyle = "#FFFFFF";
-          ctx.textAlign = "center";
-          ctx.fillText("I WILL BE ATTENDING", W / 2, textY);
-
-          ctx.font = '700 25px "Montserrat", sans-serif';
-          ctx.fillStyle = "#F4DC94";
-          ctx.fillText("AN EVENING OF WORSHIP", W / 2, textY + 46);
-
-          // All White Dress Code Pill
-          const pillY = textY + 72;
-          ctx.fillStyle = "#FFFFFF";
-          roundRect(ctx, W / 2 - 175, pillY, 350, 48, 24, true, false);
-          ctx.font = '800 19px "Montserrat", sans-serif';
-          ctx.fillStyle = "#073824";
-          ctx.fillText("DRESS CODE: ALL WHITE", W / 2, pillY + 31);
-
-          drawFooter(W, H, true, "THURS. 3RD DEC '26  •  6PM PROMPT");
-
         } else {
-          // Forest Arch
-          const bg = ctx.createLinearGradient(0, 0, W, H);
-          bg.addColorStop(0, "#052619");
-          bg.addColorStop(0.5, "#0D5537");
-          bg.addColorStop(1, "#041F14");
-          ctx.fillStyle = bg;
-          ctx.fillRect(0, 0, W, H);
-
-          drawGoldFrameCorners(W, H, 36, 56, "#E0B44C");
-          drawChurchHeader(W, 92, true);
-
-          const aw = 560, ah = 650;
-          const ax = (W - aw) / 2, ay = 195;
-          drawArchWindow(ax, ay, aw, ah, 1, "#D8A93A", "#093B25");
-
-          let textY = ay + ah + 66;
-          if (name) {
-            ctx.font = '800 35px "Montserrat", sans-serif';
-            ctx.fillStyle = "#FFFFFF";
-            ctx.textAlign = "center";
-            ctx.fillText(name.toUpperCase(), W / 2, textY);
-            textY += 64;
-          } else {
-            textY += 16;
-          }
-
-          ctx.font = '900 72px "Playfair Display", Georgia, serif';
-          ctx.fillStyle = "#F4DC94";
-          ctx.textAlign = "center";
-          ctx.fillText("I WILL BE ATTENDING", W / 2, textY);
-
-          ctx.font = '700 23px "Montserrat", sans-serif';
-          ctx.fillStyle = "#E6F4EC";
-          ctx.fillText("WORD OF GRACE AT 28  •  28 YEARS OF GRACE", W / 2, textY + 46);
-
-          drawFooter(W, H, true, "PLOT 80/82 AFAHA UQUA OBOKIDIM, EKET");
+          drawAttending();
         }
       }
 
       function drawThenNow() {
         const W = 1080, H = 1350;
+        const pal = getPalette(currentStyle);
 
-        if (currentStyle === "vintage-polaroid" || currentStyle === "champagne-sage") {
-          const isSage = (currentStyle === "champagne-sage");
-          ctx.fillStyle = isSage ? "#ECF3EE" : "#FAF6EE";
-          ctx.fillRect(0, 0, W, H);
+        const bg = ctx.createLinearGradient(0, 0, W * 0.35, H);
+        bg.addColorStop(0, pal.bgTop);
+        bg.addColorStop(0.55, pal.bgMid);
+        bg.addColorStop(1, pal.bgBot);
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
 
-          // Top & Bottom emerald bars
-          ctx.fillStyle = "#0B4D30";
-          ctx.fillRect(0, 0, W, 16);
-          ctx.fillRect(0, H - 16, W, 16);
+        drawSunburst(W / 2, 580, 1050, pal.sunburst);
+        drawGoldFrameCorners(W, H, 36, 58, pal.gold);
+        drawChurchHeader(W, 88, pal.gold, pal.goldLight);
 
-          drawChurchHeader(W, 88, false);
+        // Title: THEN & NOW
+        ctx.textAlign = "center";
+        ctx.font = '900 88px "Playfair Display", Georgia, serif';
+        ctx.fillStyle = pal.goldLight;
+        ctx.fillText("THEN", W / 2 - 160, 232);
+        ctx.font = 'italic 700 80px "Playfair Display", Georgia, serif';
+        ctx.fillStyle = pal.gold;
+        ctx.fillText("&", W / 2, 232);
+        ctx.font = '900 88px "Playfair Display", Georgia, serif';
+        ctx.fillStyle = pal.goldLight;
+        ctx.fillText("NOW", W / 2 + 160, 232);
 
-          // Title: Then & Now
-          ctx.textAlign = "center";
-          ctx.font = '900 94px "Playfair Display", Georgia, serif';
-          ctx.fillStyle = "#073824";
-          ctx.fillText("Then", W / 2 - 155, 265);
-          ctx.font = 'italic 700 84px "Playfair Display", Georgia, serif';
-          ctx.fillStyle = "#C9982B";
-          ctx.fillText("&", W / 2, 265);
-          ctx.font = '900 94px "Playfair Display", Georgia, serif';
-          ctx.fillStyle = "#073824";
-          ctx.fillText("Now", W / 2 + 155, 265);
+        ctx.font = '700 22px "Montserrat", sans-serif';
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillText("#WGBCAnniversaryChallenge", W / 2, 276);
 
-          // Hashtag Pill
-          ctx.fillStyle = "#0B4D30";
-          roundRect(ctx, W / 2 - 235, 295, 470, 52, 26, true, false);
-          ctx.font = '700 22px "Montserrat", sans-serif';
-          ctx.fillStyle = "#FFFFFF";
-          ctx.fillText("#WGBCAnniversaryChallenge", W / 2, 329);
+        // Dual Arches
+        const aw = 435, ah = 540, ay = 320;
+        drawArchWindow(65, ay, aw, ah, 1, pal.gold, pal.emptyFill, pal.silhouette);
+        drawArchWindow(W - 65 - aw, ay, aw, ah, 2, pal.gold, pal.emptyFill, pal.silhouette);
 
-          // Dual Polaroids
-          const cardW = 435, cardH = 575, photoH = 455;
-          drawPolaroid(64, 392, cardW, cardH, photoH, 1, "Then");
-          drawPolaroid(W - 64 - cardW, 392, cardW, cardH, photoH, 2, "Now");
+        // Labels below arches
+        ctx.font = 'italic 700 38px "Playfair Display", Georgia, serif';
+        ctx.fillStyle = pal.goldLight;
+        ctx.textAlign = "center";
+        ctx.fillText("Then", 65 + aw / 2, ay + ah + 50);
+        ctx.fillText("Now", W - 65 - aw / 2, ay + ah + 50);
 
-          // Gold Arrow between Polaroids
-          ctx.font = '700 44px sans-serif';
-          ctx.fillStyle = "#C9982B";
-          ctx.textAlign = "center";
-          ctx.fillText("→", W / 2, 392 + photoH / 2 + 16);
+        // Center 28 Years Medallion
+        drawMedallion(W / 2, ay + ah / 2, pal.medallionFill, pal.gold, pal.goldLight);
 
-          // Celebration Quote
-          ctx.font = 'italic 700 34px "Playfair Display", Georgia, serif';
-          ctx.fillStyle = "#073824";
-          ctx.textAlign = "center";
-          ctx.fillText("28 years of grace. Show us how you've grown with us.", W / 2, 1082);
+        // Quote
+        ctx.font = 'italic 700 31px "Playfair Display", Georgia, serif';
+        ctx.fillStyle = "#FFFFFF";
+        ctx.textAlign = "center";
+        ctx.fillText("28 years of grace, growth, and God's faithfulness.", W / 2, 986);
 
-          drawDividerLine(W / 2, 1126, 180, "#C9982B");
-          drawFooter(W, H, false, "WORD OF GRACE BIBLE CHURCH, EKET");
+        // Next 2 Events Schedule Block
+        drawEventsSchedule(W, 1024, pal);
 
+        // Bottom Venue & Hashtags
+        drawFooter(W, H, pal.goldLight);
+      }
+
+      function drawAttending() {
+        const W = 1080, H = 1350;
+        const pal = getPalette(currentStyle);
+        const name = attendeeNameInput.value.trim();
+
+        const bg = ctx.createLinearGradient(0, 0, W * 0.35, H);
+        bg.addColorStop(0, pal.bgTop);
+        bg.addColorStop(0.55, pal.bgMid);
+        bg.addColorStop(1, pal.bgBot);
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        drawSunburst(W / 2, 510, 1000, pal.sunburst);
+        drawGoldFrameCorners(W, H, 36, 58, pal.gold);
+        drawChurchHeader(W, 88, pal.gold, pal.goldLight);
+
+        // Circular Portrait with Gold Ring & Crown
+        const cx = W / 2, cy = 495, r = 250;
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.clip();
+        if (photoState[1].img) {
+          drawFittedPhoto(photoState[1], cx, cy, r * 2, r * 2);
         } else {
-          // Emerald Arches
-          const bg = ctx.createLinearGradient(0, 0, 0, H);
-          bg.addColorStop(0, "#0A4A2E");
-          bg.addColorStop(0.55, "#06321F");
-          bg.addColorStop(1, "#031A10");
-          ctx.fillStyle = bg;
-          ctx.fillRect(0, 0, W, H);
-
-          drawSunburst(W / 2, 620, 1000, "rgba(244, 220, 148, 0.038)");
-          drawGoldFrameCorners(W, H, 36, 58, "#D8A93A");
-          drawChurchHeader(W, 92, true);
-
-          ctx.textAlign = "center";
-          ctx.font = '900 92px "Playfair Display", Georgia, serif';
-          ctx.fillStyle = "#FFFFFF";
-          ctx.fillText("THEN", W / 2 - 165, 255);
-          ctx.font = 'italic 700 84px "Playfair Display", Georgia, serif';
-          ctx.fillStyle = "#E7BE55";
-          ctx.fillText("&", W / 2, 255);
-          ctx.font = '900 92px "Playfair Display", Georgia, serif';
-          ctx.fillStyle = "#FFFFFF";
-          ctx.fillText("NOW", W / 2 + 165, 255);
-
-          ctx.font = '700 22px "Montserrat", sans-serif';
-          ctx.fillStyle = "#F4DC94";
-          ctx.fillText("#WGBCAnniversaryChallenge", W / 2, 304);
-
-          const aw = 435, ah = 585;
-          drawArchWindow(65, 355, aw, ah, 1, "#D8A93A", "#093B25");
-          drawArchWindow(W - 65 - aw, 355, aw, ah, 2, "#D8A93A", "#093B25");
-
-          // Labels below arches
-          ctx.font = 'italic 700 40px "Playfair Display", Georgia, serif';
-          ctx.fillStyle = "#F4DC94";
-          ctx.textAlign = "center";
-          ctx.fillText("Then", 65 + aw / 2, 355 + ah + 56);
-          ctx.fillText("Now", W - 65 - aw / 2, 355 + ah + 56);
-
-          // Center 28 Years Medallion
-          drawMedallion(W / 2, 355 + ah / 2);
-
-          ctx.font = 'italic 700 34px "Playfair Display", Georgia, serif';
-          ctx.fillStyle = "#FFFFFF";
-          ctx.textAlign = "center";
-          ctx.fillText("28 years of grace, growth, and God's faithfulness.", W / 2, 1110);
-
-          drawFooter(W, H, true, "WORD OF GRACE BIBLE CHURCH, EKET");
+          ctx.fillStyle = pal.emptyFill;
+          ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+          drawSilhouette(cx, cy, 0.95, pal.silhouette);
         }
+        ctx.restore();
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.lineWidth = 13;
+        ctx.strokeStyle = pal.gold;
+        ctx.shadowColor = "rgba(0,0,0,0.45)";
+        ctx.shadowBlur = 22;
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, r + 16, 0, Math.PI * 2);
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "rgba(244, 220, 148, 0.45)";
+        ctx.stroke();
+
+        drawCrown(cx, cy - r - 18, 84, pal.goldLight);
+
+        let nextY = cy + r + 60;
+        if (name) {
+          ctx.font = '800 34px "Montserrat", sans-serif';
+          ctx.fillStyle = "#FFFFFF";
+          ctx.textAlign = "center";
+          ctx.fillText(name.toUpperCase(), cx, nextY);
+          nextY += 66;
+        } else {
+          nextY += 18;
+        }
+
+        ctx.font = '900 70px "Playfair Display", Georgia, serif';
+        ctx.fillStyle = pal.goldLight;
+        ctx.textAlign = "center";
+        ctx.fillText("I WILL BE ATTENDING", cx, nextY);
+
+        ctx.font = '700 23px "Montserrat", sans-serif';
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillText("28TH ANNIVERSARY CELEBRATION", cx, nextY + 42);
+
+        // Next 2 Events Schedule Block
+        drawEventsSchedule(W, 1024, pal);
+
+        // Bottom Venue & Hashtags
+        drawFooter(W, H, pal.goldLight);
       }
 
       /* ---------------- SHARED CANVAS HELPERS ---------------- */
-      function drawChurchHeader(W, y, isLight) {
-        const size = 84;
+      function drawChurchHeader(W, y, goldColor, goldLight) {
+        const size = 82;
         const lx = 74;
-        const ly = y - 42;
+        const ly = y - 41;
 
-        // White circular backing + official WGBC Logo
         ctx.save();
         ctx.beginPath();
         ctx.arc(lx + size / 2, ly + size / 2, size / 2, 0, Math.PI * 2);
@@ -1143,15 +1011,13 @@
         }
         ctx.restore();
 
-        // Crisp border around logo
         ctx.beginPath();
         ctx.arc(lx + size / 2, ly + size / 2, size / 2, 0, Math.PI * 2);
         ctx.lineWidth = 3;
-        ctx.strokeStyle = isLight ? "#D8A93A" : "#0B4D30";
+        ctx.strokeStyle = goldColor;
         ctx.stroke();
 
-        // Vertical separator
-        ctx.strokeStyle = isLight ? "rgba(244, 220, 148, 0.45)" : "rgba(11, 77, 48, 0.25)";
+        ctx.strokeStyle = "rgba(244, 220, 148, 0.4)";
         ctx.lineWidth = 2;
         ctx.beginPath();
         ctx.moveTo(lx + size + 18, ly + 10);
@@ -1159,46 +1025,70 @@
         ctx.stroke();
 
         ctx.textAlign = "left";
-        ctx.font = '800 25px "Montserrat", sans-serif';
-        ctx.fillStyle = isLight ? "#FFFFFF" : "#073824";
+        ctx.font = '800 24px "Montserrat", sans-serif';
+        ctx.fillStyle = "#FFFFFF";
         ctx.fillText("WORD OF GRACE BIBLE CHURCH", lx + size + 36, y - 4);
 
-        ctx.font = '700 16px "Montserrat", sans-serif';
-        ctx.fillStyle = isLight ? "#F4DC94" : "#0F6A43";
-        ctx.fillText("28TH ANNIVERSARY  •  EKET, AKWA IBOM", lx + size + 36, y + 24);
+        ctx.font = '700 15px "Montserrat", sans-serif';
+        ctx.fillStyle = goldLight;
+        ctx.fillText("28TH ANNIVERSARY  •  28 YEARS OF GRACE", lx + size + 36, y + 23);
       }
 
-      function drawPolaroid(x, y, w, h, photoH, idx, label) {
+      function drawEventsSchedule(W, y, pal) {
+        const boxW = 920;
+        const boxH = 172;
+        const bx = (W - boxW) / 2;
+
+        // Clean translucent glass card for the 2 upcoming events
         ctx.save();
-        ctx.shadowColor = "rgba(7, 56, 36, 0.16)";
-        ctx.shadowBlur = 24;
-        ctx.shadowOffsetY = 10;
-        ctx.fillStyle = "#FFFFFF";
-        roundRect(ctx, x, y, w, h, 16, true, false);
+        ctx.fillStyle = pal.pillBg;
+        roundRect(ctx, bx, y, boxW, boxH, 18, true, false);
+        ctx.strokeStyle = pal.pillBorder;
+        ctx.lineWidth = 2;
+        roundRect(ctx, bx, y, boxW, boxH, 18, false, true);
         ctx.restore();
 
-        const pad = 18;
-        const px = x + pad, py = y + pad, pw = w - pad * 2;
-
+        // Vertical divider in the center
         ctx.save();
-        roundRect(ctx, px, py, pw, photoH, 8, false, false);
-        ctx.clip();
-        if (photoState[idx].img) {
-          drawFittedPhoto(photoState[idx], px + pw / 2, py + photoH / 2, pw, photoH);
-        } else {
-          ctx.fillStyle = idx === 1 ? "#F4EFE2" : "#E8F2EC";
-          ctx.fillRect(px, py, pw, photoH);
-          drawSilhouette(px + pw / 2, py + photoH / 2, 0.85, "rgba(11, 77, 48, 0.22)");
-        }
+        ctx.strokeStyle = pal.pillBorder;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(W / 2, y + 24);
+        ctx.lineTo(W / 2, y + boxH - 24);
+        ctx.stroke();
         ctx.restore();
 
-        ctx.font = 'italic 700 40px "Playfair Display", Georgia, serif';
-        ctx.fillStyle = "#0B4D30";
+        // Left Event: An Evening of Worship (Tonight / Thurs Dec 3)
+        const leftCx = bx + boxW * 0.25;
         ctx.textAlign = "center";
-        ctx.fillText(label, x + w / 2, y + photoH + 74);
+        ctx.font = '800 22px "Montserrat", sans-serif';
+        ctx.fillStyle = pal.goldLight;
+        ctx.fillText("AN EVENING OF WORSHIP", leftCx, y + 52);
+
+        ctx.font = '700 21px "Montserrat", sans-serif';
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillText("THURS. 3RD DEC '26  •  6:00 PM", leftCx, y + 92);
+
+        ctx.font = '600 16px "Montserrat", sans-serif';
+        ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
+        ctx.fillText("DRESS CODE: ALL WHITE", leftCx, y + 130);
+
+        // Right Event: Thanksgiving Service (Sun Dec 6)
+        const rightCx = bx + boxW * 0.75;
+        ctx.font = '800 22px "Montserrat", sans-serif';
+        ctx.fillStyle = pal.goldLight;
+        ctx.fillText("THANKSGIVING SERVICE", rightCx, y + 52);
+
+        ctx.font = '700 21px "Montserrat", sans-serif';
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillText("SUN. 6TH DEC '26  •  9:00 AM", rightCx, y + 92);
+
+        ctx.font = '600 16px "Montserrat", sans-serif';
+        ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
+        ctx.fillText("SPECIAL ANNIVERSARY SUNDAY", rightCx, y + 130);
       }
 
-      function drawArchWindow(x, y, w, h, idx, strokeColor, emptyFill) {
+      function drawArchWindow(x, y, w, h, idx, strokeColor, emptyFill, silhouetteColor) {
         const r = w / 2;
         ctx.save();
         ctx.beginPath();
@@ -1214,7 +1104,7 @@
         } else {
           ctx.fillStyle = emptyFill;
           ctx.fillRect(x, y, w, h);
-          drawSilhouette(x + w / 2, y + h / 2 + 10, 0.9, "rgba(244, 220, 148, 0.25)");
+          drawSilhouette(x + w / 2, y + h / 2 + 10, 0.88, silhouetteColor);
         }
         ctx.restore();
 
@@ -1225,20 +1115,20 @@
         ctx.arc(x + r, y + r, r, Math.PI, 0, false);
         ctx.lineTo(x + w, y + h);
         ctx.closePath();
-        ctx.lineWidth = 8;
+        ctx.lineWidth = 7;
         ctx.strokeStyle = strokeColor;
         ctx.stroke();
         ctx.restore();
       }
 
-      function drawMedallion(cx, cy) {
+      function drawMedallion(cx, cy, fillBg, strokeColor, textGold) {
         ctx.save();
         ctx.beginPath();
-        ctx.arc(cx, cy, 52, 0, Math.PI * 2);
-        ctx.fillStyle = "#073824";
+        ctx.arc(cx, cy, 50, 0, Math.PI * 2);
+        ctx.fillStyle = fillBg;
         ctx.fill();
         ctx.lineWidth = 5;
-        ctx.strokeStyle = "#E7BE55";
+        ctx.strokeStyle = strokeColor;
         ctx.stroke();
 
         ctx.textAlign = "center";
@@ -1246,20 +1136,20 @@
         ctx.fillStyle = "#FFFFFF";
         ctx.fillText("28", cx, cy + 2);
         ctx.font = '700 13px "Montserrat", sans-serif';
-        ctx.fillStyle = "#F4DC94";
+        ctx.fillStyle = textGold;
         ctx.fillText("YEARS", cx, cy + 22);
         ctx.restore();
       }
 
-      function drawFooter(W, H, isLight, topLine) {
+      function drawFooter(W, H, goldLight) {
         ctx.textAlign = "center";
-        ctx.font = '700 19px "Montserrat", sans-serif';
-        ctx.fillStyle = isLight ? "#FFFFFF" : "#073824";
-        ctx.fillText(topLine, W / 2, H - 86);
+        ctx.font = '700 18px "Montserrat", sans-serif';
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillText("PLOT 80/82 AFAHA UQUA OBOKIDIM, EKET LGA, AKS", W / 2, H - 82);
 
         ctx.font = '600 16px "Montserrat", sans-serif';
-        ctx.fillStyle = isLight ? "#F4DC94" : "#0F6A43";
-        ctx.fillText("#WGBC28  •  #28YearsOfGrace  •  #WordOfGraceBibleChurch", W / 2, H - 54);
+        ctx.fillStyle = goldLight;
+        ctx.fillText("#WGBC28  •  #28YearsOfGrace  •  #WordOfGraceBibleChurch", W / 2, H - 52);
       }
 
       function drawSunburst(cx, cy, radius, color) {
@@ -1322,17 +1212,6 @@
           ctx.lineTo(c[0] + c[2] * len, c[1]);
           ctx.stroke();
         });
-        ctx.restore();
-      }
-
-      function drawDividerLine(cx, y, halfLen, color) {
-        ctx.save();
-        ctx.strokeStyle = color;
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(cx - halfLen, y);
-        ctx.lineTo(cx + halfLen, y);
-        ctx.stroke();
         ctx.restore();
       }
 
@@ -1419,7 +1298,7 @@
         try {
           const dataUrl = canvas.toDataURL("image/png", 1.0);
           const link = document.createElement("a");
-          link.download = "WGBC28-" + currentCategory + ".png";
+          link.download = "WGBC28-" + currentCategory + "-" + currentStyle + ".png";
           link.href = dataUrl;
           document.body.appendChild(link);
           link.click();
@@ -1432,8 +1311,11 @@
 
       function copyCaption() {
         const caption =
-          "#WGBCAnniversaryChallenge 📸\n\n" +
+          "#WGBCAnniversaryChallenge\n\n" +
           "For 28 years, Word of Grace Bible Church has been home to many of us. We've grown up here, served here, made friends here and seen God's faithfulness here. As we celebrate our 28th anniversary, we want to see how far we've come together!\n\n" +
+          "Join us for:\n" +
+          "- An Evening of Worship: Thurs, 3rd Dec '26 | 6:00 PM (All White)\n" +
+          "- Thanksgiving Service: Sun, 6th Dec '26 | 9:00 AM\n\n" +
           "Tag your church family and challenge them to join too. We can't wait to see your Then & Now!\n\n" +
           "#WGBC28 #28YearsOfGrace #WordOfGraceBibleChurch";
 
@@ -1475,7 +1357,6 @@
         }, 2800);
       }
 
-      /* ---------------- INIT ---------------- */
       renderStylePicker();
       redraw();
       if (document.fonts && document.fonts.ready) {
